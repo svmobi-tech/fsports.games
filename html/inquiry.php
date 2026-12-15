@@ -1,5 +1,4 @@
 <?php
-exit;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
