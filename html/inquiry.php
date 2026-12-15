@@ -44,7 +44,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->send();
         echo "success";
     } catch (Exception $e) {
-        echo "email_error";
+        error_log("PHPMailer error: " . $mail->ErrorInfo);
+        echo "email_error: " . $mail->ErrorInfo;
     }
 }
 ?>
