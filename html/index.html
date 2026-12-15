@@ -5,203 +5,437 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
-    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Fantasy Web App...</title>
+
+    <style>
+        :root {
+            --d11-red: #e8303a;
+            --d11-maroon: #7a1230;
+            --d11-dark: #1a0a14;
+            --d11-gold: #ffc23c;
+            --d11-green: #16c784;
+            --muted: #d8b9c2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--d11-dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; }
+
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        /* header */
+        header.navbar-d11 {
+            position: sticky; top: 0; z-index: 1030;
+            padding: 16px 0;
+            background: linear-gradient(180deg, rgba(26,10,20,.95), rgba(26,10,20,.85));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        header.navbar-d11 .logo img { height: 40px; filter: brightness(0) invert(1); }
+
+        .nav-d11 a { color: #fff; font-weight: 600; margin: 0 16px; font-size: 14.5px; opacity: .85; }
+        .nav-d11 a:hover, .nav-d11 a.active { opacity: 1; color: var(--d11-gold); }
+        .nav-d11 a.btn-d11.active { box-shadow: 0 0 0 2px rgba(255,255,255,.7), 0 10px 26px rgba(232,48,58,.4); }
+
+        .btn-d11 {
+            background: linear-gradient(90deg, var(--d11-red), #ff5b64);
+            color: #fff !important;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            display: inline-block;
+            box-shadow: 0 10px 26px rgba(232,48,58,.4);
+            transition: .25s;
+        }
+
+        .btn-d11:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(232,48,58,.55); color:#fff; }
+
+        .btn-d11-outline {
+            border: 2px solid rgba(255,255,255,.3);
+            color: #fff;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            background: rgba(255,255,255,.05);
+        }
+
+        /* HERO */
+        .hero-d11 {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(232,48,58,.35), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(122,18,48,.5), transparent 50%),
+                var(--d11-dark);
+            padding: 70px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-d11::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px),
+                               repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px);
+            opacity: .5;
+        }
+
+        .live-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 13px; font-weight: 600;
+        }
+
+        .live-pill .live-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--d11-green);
+            box-shadow: 0 0 0 0 rgba(22,199,132,.7);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(22,199,132,.6); }
+            70% { box-shadow: 0 0 0 10px rgba(22,199,132,0); }
+            100% { box-shadow: 0 0 0 0 rgba(22,199,132,0); }
+        }
+
+        .hero-d11 h1 {
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1.18;
+            margin: 24px 0;
+        }
+
+        .hero-d11 h1 span.hl { color: var(--d11-gold); }
+
+        .hero-d11 p.desc { color: var(--muted); font-size: 16.5px; max-width: 520px; }
+
+        .winamt-row { display: flex; gap: 30px; margin-top: 38px; flex-wrap: wrap; }
+        .winamt-row .box h3 { font-size: 28px; font-weight: 800; color: var(--d11-gold); margin-bottom: 2px; }
+        .winamt-row .box span { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+        /* phone mockup */
+        .phone-mock {
+            width: 290px;
+            margin: 0 auto;
+            background: #150a10;
+            border: 10px solid #2a1420;
+            border-radius: 42px;
+            box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-mock .notch {
+            width: 110px; height: 22px;
+            background: #2a1420;
+            border-radius: 0 0 16px 16px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-screen { padding: 14px; background: linear-gradient(160deg, #2a0f1a, #1a0a14 60%); min-height: 460px; }
+
+        .phone-app-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .phone-app-bar .coin { background: rgba(255,194,60,.15); color: var(--d11-gold); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 20px; }
+
+        .match-card-mock {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .match-card-mock .teams { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+        .match-card-mock .teams .ta { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--d11-red), #ff8a63); display:flex;align-items:center;justify-content:center;font-size:12px; }
+        .match-card-mock .teams .tb { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #3a7bd5, #16c784); display:flex;align-items:center;justify-content:center;font-size:12px; }
+        .match-card-mock .vs { color: var(--muted); font-size: 11px; }
+        .match-card-mock .prize { margin-top: 10px; display:flex; justify-content: space-between; font-size:11.5px; color: var(--muted); }
+        .match-card-mock .prize b { color: var(--d11-gold); }
+
+        .contest-row-mock {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,.04);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 11.5px;
+        }
+
+        .contest-row-mock .amt { color: var(--d11-green); font-weight: 700; }
+        .join-btn-mock { background: var(--d11-red); color:#fff; font-size: 10.5px; font-weight:700; padding: 5px 14px; border-radius: 20px; }
+
+        /* section heading */
+        .eyebrow-d11 { color: var(--d11-gold); text-transform: uppercase; font-weight: 700; font-size: 12.5px; letter-spacing: 2px; }
+        .title-d11 { font-size: 36px; font-weight: 800; margin-top: 8px; }
+
+        section.sec-d11 { padding: 80px 0; position: relative; }
+
+        /* service cards - sport chips like app tabs */
+        .serve-d11 {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            padding: 24px 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .serve-d11 img { width: 44px; margin-bottom: 12px; }
+        .serve-d11:hover { transform: translateY(-8px); border-color: var(--d11-gold); background: rgba(255,194,60,.06); }
+
+        /* offerings */
+        .offer-d11 { padding: 32px; height: 100%; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); border: 1px solid rgba(255,255,255,.08); }
+        .offer-d11 .tagnum { display:inline-block; background: var(--d11-red); color:#fff; font-size:12px; font-weight:800; padding: 4px 12px; border-radius: 20px; margin-bottom: 18px; }
+        .offer-d11 img { width: 50px; margin-bottom: 16px; }
+        .offer-d11 h6 { font-weight: 800; font-size: 19px; }
+        .offer-d11 p { color: var(--muted); font-size: 14.5px; }
+
+        /* feature cards */
+        .feat-d11 { padding: 30px; height: 100%; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); transition: .3s; }
+        .feat-d11:hover { background: rgba(255,255,255,.07); transform: translateY(-6px); }
+        .feat-d11 .ico-d11 { width: 52px; height: 52px; border-radius: 14px; display:flex;align-items:center;justify-content:center; background: linear-gradient(135deg, var(--d11-red), var(--d11-maroon)); font-size: 21px; margin-bottom: 18px; }
+        .feat-d11 h3, .feat-d11 h4 { font-size: 17px; font-weight: 700; }
+        .feat-d11 p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+
+        /* tech */
+        .tech-chip-d11 { display:inline-flex; align-items:center; gap:10px; background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius: 50px; padding: 10px 18px; font-weight: 600; font-size: 14px; margin: 0 8px 10px 0;}
+        .tech-chip-d11 img { width: 24px; height: 24px; object-fit: contain; filter: brightness(0) invert(1); }
+        .tech-cat-d11 { font-weight: 800; font-size: 20px; margin-bottom: 14px; color: var(--d11-gold); }
+
+        /* faq */
+        .accordion-d11 .accordion-item { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 16px !important; margin-bottom: 12px; overflow: hidden; }
+        .accordion-d11 .accordion-button { background: transparent; color: #fff; font-weight: 700; box-shadow: none !important; }
+        .accordion-d11 .accordion-button::after { filter: invert(1) sepia(1) saturate(6) hue-rotate(-10deg); }
+        .accordion-d11 .accordion-button:not(.collapsed) { background: rgba(232,48,58,.08); color: var(--d11-gold); }
+        .accordion-d11 .accordion-body { color: var(--muted); font-size: 14.5px; }
+
+        /* contact */
+        .contact-d11 { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 50px; }
+        .contact-d11 .form-control { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #fff; border-radius: 12px; padding: 12px 16px; }
+        .contact-d11 .form-control:focus { background: rgba(255,255,255,.08); border-color: var(--d11-gold); box-shadow: 0 0 0 .2rem rgba(255,194,60,.15); color:#fff; }
+        .contact-d11 .form-control::placeholder { color: #9c8089; }
+        .contact-d11 .form-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+
+        /* download bar */
+        .download-bar {
+            background: linear-gradient(90deg, var(--d11-maroon), var(--d11-red));
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .store-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #000; color: #fff !important;
+            padding: 10px 20px; border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .store-btn i { font-size: 22px; }
+        .store-btn small { display:block; font-size: 10px; opacity: .8; }
+        .store-btn span { font-size: 14px; font-weight: 700; }
+
+        /* footer */
+        footer.footer-d11 { padding: 60px 0 24px; border-top: 1px solid rgba(255,255,255,.08); }
+        footer.footer-d11 h5 { font-weight: 800; margin-bottom: 18px; }
+        footer.footer-d11 a { color: var(--muted); }
+        footer.footer-d11 a:hover { color: var(--d11-gold); }
+        footer.footer-d11 .footer-logo { height: 36px; filter: brightness(0) invert(1); }
+
+        /* intl-tel-input country dropdown (keep readable over the dark theme) */
+        .iti__country-list {
+            color: #1a0a14;
+            background: #fff;
+            z-index: 2000;
+        }
+        .iti__country-list .iti__country-name,
+        .iti__country-list .iti__dial-code { color: #1a0a14; }
+        .iti__country-list .iti__country.iti__highlight { background-color: #f3e3e6; }
+
+        .main_livetoast { position: fixed; top: 0; right: 0; z-index: 9999; }
+        .swiper-pagination-bullet { background:#fff; opacity:.4; }
+        .swiper-pagination-bullet-active { background: var(--d11-gold); opacity:1; }
+        .modal-content-d11 { background: #22101a; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; color: #fff; }
+
+        @media (max-width: 991px) { .phone-mock { margin-top: 50px; } }
+
+        @media (max-width: 767px) {
+            .hero-d11 h1 { font-size: 30px; }
+            .title-d11 { font-size: 26px; }
+            .contact-d11, .download-bar { padding: 28px; }
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Button trigger modal -->
 
-    <div class="main_livetoast p-3" style="z-index:9999;display: none;">
-        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
-
-            <div class="toast-body bg-success bg-gradient text-white">
-                Inquiry Submitted Successfully
-            </div>
+    <div class="main_livetoast p-3" style="display:none;">
+        <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true"
+            style="background:#22101a;border:1px solid rgba(255,255,255,.1);">
+            <div class="toast-body text-white"><i class="fa-solid fa-circle-check me-2" style="color:var(--d11-green);"></i>Inquiry Submitted Successfully</div>
         </div>
     </div>
+
     <!-- Modal -->
-    <div class="modal fade contactmodal" id="contactmodal" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Connect with Our Experts</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal fade contactmodal" id="contactmodal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-d11">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Connect with Our Experts</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <form class="inquiry-form" id="inquiryForm" data-id="modal">
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Full Name</label>
-                                <input type="text" class="form-control fullname" name="fullname"
+                                <input type="text" class="form-control fullname" name="fullname" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;"
                                     placeholder="Enter Full Name">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Email</label>
-                                <input type="email" class="form-control email" name="email" required
+                                <input type="email" class="form-control email" name="email" required style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;"
                                     placeholder="Enter E-Mail">
                             </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Mobile Number</label>
-                                <input type="number" class="form-control mobile mobile_code"  oninput="this.value = this.value.slice(0, 15)" required name="mobile"
+                                <input type="number" class="form-control mobile mobile_code" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;"
+                                    oninput="this.value = this.value.slice(0, 15)" required name="mobile"
                                     placeholder="Phone Number">
                                 <input type="hidden" name="full_mobile" class="full_mobile">
-
                             </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Message</label>
-                                <textarea class="form-control message" name="message" rows="3"
+                                <textarea class="form-control message" name="message" rows="3" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;"
                                     placeholder="Share your app vision..."></textarea>
                             </div>
                         </div>
-                        <div class="modal-footer p-0 border-0">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="common_btn_line">submit
-                                <div class="main_loader_new" style="display:none">
-                                    <div class="main_loader"><span class="loader"></span></div>
-                                </div>
+                        <div class="modal-footer p-0 border-0 pt-2">
+                            <button type="button" class="btn-d11-outline" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn-d11">submit
+                                <div class="main_loader_new d-inline-block" style="display:none"><span class="spinner-border spinner-border-sm"></span></div>
                             </button>
                         </div>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>
-    <!-- header start -->
-    <header>
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="logo">
-                    <img src="./images/Logo.png" alt="" srcset="">
-                </div>
-                <div class="d-flex">
-                    <div class="d-none d-md-block">
-                        <div class="links">
-                            <a href="#" class="active">Home</a>
-                            <a href="#fantasysports">Fantasy Sports</a>
-                            <a href="#features">Features</a>
-                        </div>
-                    </div>
-                    <div class="d-none d-md-block ms-5">
-                        <a href="#contactus" class="btn_header">Conatct Us</a>
-                    </div>
 
-                    <div class="d-md-none">
-                        <i class="fa-solid fa-bars menuopen"></i>
-                        <i class="fa-solid fa-xmark closeicon"></i>
-                    </div>
-                </div>
+    <!-- header -->
+    <header class="navbar-d11">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo"><img src="./images/Logo.png" alt="Fsports Games"></div>
+            <div class="d-none d-lg-flex align-items-center nav-d11">
+                <a href="#">Home</a>
+                <a href="#fantasysports">Fantasy Sports</a>
+                <a href="#features">Features</a>
+                <a href="#contactus" class="btn-d11 ms-3">Contact Us</a>
             </div>
-            <div class="d-md-none menulinks mt-4">
-                <div class="links flex-column gap-2">
-                    <a href="#" class="active">Home</a>
-                    <a href="#">Fantasy Sports</a>
-                    <a href="#">Features</a>
-                </div>
-                <div class="mt-4">
-                    <a href="#contactus" class="btn_header">Conatct Us</a>
-
-                </div>
-            </div>
-
+            <button class="btn btn-d11-outline d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navOffcanvas6"><i class="fa-solid fa-bars"></i></button>
         </div>
     </header>
-    <!-- header end -->
 
-    <!-- banner design start -->
-    <section>
-        <div class="container">
-            <div class="banner_sec">
-                <div class="row justify-content-center">
-                    <div class="col-md-10 col-lg-7">
-                        <div class="banner_content text-center">
-                            <h1 class="mb-3 mb-md-5 pb-0 pb-md-5">
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="navOffcanvas6" style="background:#22101a;color:#fff;">
+        <div class="offcanvas-header">
+            <img src="./images/Logo.png" style="height:34px;filter:brightness(0) invert(1);" alt="">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3 nav-d11">
+            <a href="#">Home</a>
+            <a href="#fantasysports">Fantasy Sports</a>
+            <a href="#features">Features</a>
+            <a href="#contactus" class="btn-d11 text-center">Contact Us</a>
+        </div>
+    </div>
 
-
-                                Lead the Fantasy Sports Revolution with Cutting-Edge Product
-                            </h1>
-                            <div class="d-none d-md-block">
-                                <div class="banner_img ">
-                                    <div class="sports_list">
-                                        <img src="./images/cricket.png" alt="" srcset="">
-                                        Cricket
+    <!-- HERO -->
+    <section class="hero-d11">
+        <div class="container position-relative" style="z-index:1">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal">
+                    <span class="live-pill"><span class="live-dot"></span> Contest Live Now</span>
+                    <h1>Lead the <span class="hl">Fantasy Sports</span> Revolution with Cutting-Edge Product</h1>
+                    <p class="desc">
+                        Boost your business with a top-tier Fantasy Sports App Development Company! We deliver
+                        cutting-edge, feature-rich fantasy sports platforms tailored to your needs, ensuring
+                        seamless user engagement, real-time data integration, and an immersive gaming experience.
+                        Stay ahead of the competition with our innovative solutions! 🚀
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#" class="btn-d11" data-bs-toggle="modal" data-bs-target="#contactmodal">Quick Demo</a>
+                        <a href="#contactus" class="btn-d11-outline">Build My App</a>
+                    </div>
+                    <div class="winamt-row">
+                        <div class="box"><h3 class="counter" data-count="7">0</h3><span>Sports Covered</span></div>
+                        <div class="box"><h3 class="counter" data-count="20">0</h3><span>Payment Gateways</span></div>
+                        <div class="box"><h3 class="counter" data-count="100">0</h3><span>% Scalable</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block reveal">
+                    <div class="position-relative">
+                        <div class="phone-mock">
+                            <div class="notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-app-bar">
+                                    <strong style="font-size:14px;">My Matches</strong>
+                                    <span class="coin"><i class="fa-solid fa-star"></i> 2,450 Pts</span>
+                                </div>
+                                <div class="match-card-mock">
+                                    <div class="teams">
+                                        <span class="ta">ARS</span>
+                                        <span class="vs">TODAY · 7:30 PM</span>
+                                        <span class="tb">CHE</span>
                                     </div>
-                                    <div class="sports_list">
-                                        <img src="./images/football.png" alt="" srcset="">
-                                        Football
+                                    <div class="prize"><span>League Match</span><b>Premier League</b></div>
+                                </div>
+                                <div class="contest-row-mock">
+                                    <span>Mega Contest</span>
+                                    <span class="amt">5000 Spots</span>
+                                    <span class="join-btn-mock">JOIN</span>
+                                </div>
+                                <div class="contest-row-mock">
+                                    <span>Head to Head</span>
+                                    <span class="amt">2 Spots</span>
+                                    <span class="join-btn-mock">JOIN</span>
+                                </div>
+                                <div class="contest-row-mock">
+                                    <span>Winner Takes All</span>
+                                    <span class="amt">1 Spot</span>
+                                    <span class="join-btn-mock">JOIN</span>
+                                </div>
+                                <div class="match-card-mock mt-3">
+                                    <div class="teams">
+                                        <span class="ta">BAR</span>
+                                        <span class="vs">TOMORROW</span>
+                                        <span class="tb">RMA</span>
                                     </div>
-                                    <div class="sports_list">
-                                        <img src="./images/kabaddi.png" alt="" srcset="">
-                                        kabaddi
-                                    </div>
-                                    <div class="sports_list">
-                                        <img src="./images/basketball.png" alt="" srcset="">
-                                        Basketball
-                                    </div>
-                                    <div class="sports_list">
-                                        <img src="./images/baseball.png" alt="" srcset="">
-                                        Baseball
-                                    </div>
+                                    <div class="prize"><span>League Match</span><b>La Liga</b></div>
                                 </div>
                             </div>
-                            <!-- Swiper -->
-                            <div class="banner_img d-md-none">
-                                <div class="swiper bannersider">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="sports_list">
-                                                <img src="./images/cricket.png" alt="" srcset="">
-                                                Cricket
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="sports_list">
-                                                <img src="./images/football.png" alt="" srcset="">
-                                                Football
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="sports_list">
-                                                <img src="./images/kabaddi.png" alt="" srcset="">
-                                                kabaddi
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="sports_list">
-                                                <img src="./images/basketball.png" alt="" srcset="">
-                                                Basketball
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="sports_list">
-                                                <img src="./images/baseball.png" alt="" srcset="">
-                                                Baseball
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-pagination"></div>
-                                </div>
-                            </div>
-
-
-                            <p>
-                                Boost your business with a top-tier Fantasy Sports App Development Company! We deliver
-                                cutting-edge, feature-rich fantasy sports platforms tailored to your needs, ensuring
-                                seamless user engagement, real-time data integration, and an immersive gaming
-                                experience.
-                                Stay ahead of the competition with our innovative solutions! 🚀
-                            </p>
-                            <a href="#" class="common_btn_line" data-bs-toggle="modal"
-                                data-bs-target="#contactmodal">Quick Demo</a>
                         </div>
                     </div>
                 </div>
@@ -209,547 +443,210 @@
         </div>
     </section>
 
-    <!-- service start -->
-    <section class="service_sec" id="fantasysports">
+    <!-- SERVICE -->
+    <section class="sec-d11" id="fantasysports">
         <div class="container">
-            <div class="service_content">
-                <div class="text-center">
-                    <h3 class="common_title">Fantasy Sports we serve
-                    </h3>
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">What We Build</span>
+                <h3 class="title-d11">Fantasy Sports We Serve</h3>
+            </div>
+            <div class="row g-3 reveal">
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/cricket.png" alt="">Fantasy Cricket</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/football.png" alt="">Fantasy Football</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/kabaddi.png" alt="">Fantasy Kabaddi</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/gamepad.png" alt="">Fantasy Esports</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/basketball-ball.png" alt="">Fantasy Basketball</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/baseball.png" alt="">Fantasy Baseball</div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="serve-d11"><img src="./images/icons/ice-hockey.png" alt="">Fantasy Hockey</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFERINGS -->
+    <section class="sec-d11" style="background: linear-gradient(180deg, transparent, rgba(255,255,255,.02), transparent);">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">Why Partner With Us</span>
+                <h3 class="title-d11">Our Offerings</h3>
+                <p class="desc mx-auto" style="color:var(--muted);">Optimize your Fantasy Sports App with our expert
+                    solutions for scalability and performance issues during peak usage.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 reveal">
+                    <div class="offer-d11">
+                        <span class="tagnum">STEP 01</span>
+                        <img src="./images/web_app.svg" alt="">
+                        <h6>Create Your Ultimate Fantasy Sports Platform</h6>
+                        <p>Rely on us—your trusted Fantasy Sports App Development Company. With skilled developers,
+                            competitive pricing, and swift delivery, we're the perfect choice for your Fantasy Sports
+                            App.</p>
+                    </div>
                 </div>
-                <div class="grid_service">
-                    <div class="main_serv_box">
-                        <img src="./images/icons/cricket.png" alt="">
-                        Fantasy Cricket
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/football.png" alt="">
-                        FantasyFootball
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/kabaddi.png" alt="">
-                        Fantasy kabaddi
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/gamepad.png" alt="">
-                        Fantasy Esports
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/basketball-ball.png" alt="">
-                        Fantasy Basketball
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/baseball.png" alt="">
-                        Fantasy Baseball
-                    </div>
-                    <div class="main_serv_box">
-                        <img src="./images/icons/ice-hockey.png" alt="">
-                        Fantasy Hockey
+                <div class="col-md-6 reveal">
+                    <div class="offer-d11">
+                        <span class="tagnum">STEP 02</span>
+                        <img src="./images/Troubleshoot.svg" alt="">
+                        <h6>Diagnose and Fix Issues in Your Web/App Solutions</h6>
+                        <p>Need fast and reliable solutions to tackle scalability issues and performance glitches in
+                            your Fantasy Sports App during peak usage? Leverage our technical expertise to enhance
+                            and optimize your app.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- service End -->
 
-    <!-- offer start -->
-    <section class="Our_offerings_sec">
+    <!-- PLATFORM FEATURES -->
+    <section class="sec-d11">
         <div class="container">
-            <div class="text-start d-lg-none mb-3 mb-lg-0">
-                <h3 class="common_title">Our Offerings
-                </h3>
-                <p class="common_description">
-                    Optimize your Fantasy Sports App with our expert solutions for scalability and performance
-                    issues during peak usage.
-                </p>
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">Platform Edge</span>
+                <h3 class="title-d11">Fantasy Sports Platform Features</h3>
             </div>
-            <div class="row justify-content-between">
-                <div class="col-md-12 col-lg-7 order-2 order-lg-1">
-                    <div class="text-start d-none d-lg-block">
-                        <h3 class="common_title">Our Offerings
-                        </h3>
-                        <p class="common_description">
-                            Optimize your Fantasy Sports App with our expert solutions for scalability and performance
-                            issues during peak usage.
-                        </p>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 col-lg-12 col-xl-6 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
-                            <div class="content_offering">
-                                <img src="./images/web_app.svg" alt="" srcset="">
-                                <h6>Create Your Ultimate Fantasy Sports Platform
-                                </h6>
-                                <p>
-                                    Rely on us—your trusted Fantasy Sports App Development Company. With skilled
-                                    developers, competitive pricing, and swift delivery, we’re the perfect choice for
-                                    your Fantasy Sports App.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-lg-12 col-xl-6">
-                            <div class="content_offering">
-                                <img src="./images/Troubleshoot.svg" alt="" srcset="">
-                                <h6>Diagnose and Fix Issues in Your Web/App Solutions
-                                </h6>
-                                <p>
-                                    Need fast and reliable solutions to tackle scalability issues and performance
-                                    glitches in your Fantasy Sports App during peak usage? Leverage our technical
-                                    expertise to enhance and optimize your app.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-12 col-lg-5 order-1 order-lg-2 mb-3 mb-lg-0">
-                    <img src="./images/Our_offerings.png" class="left_img" alt="">
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- offer end -->
-
-    <!-- platform feature start -->
-
-    <section class="Platform_feature_sec">
-        <div class="container">
-            <h3 class="common_title">Fantasy Sports Platform Features</h3>
-            <!-- Swiper -->
-            <div class="d-md-none mt-3">
+            <div class="d-md-none">
                 <div class="swiper fantasyfeatureslider">
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-chart-line"></i> Seamless Scalability</h3>
-                                <p>Catapult and amass a large set of crowd without taking a backseat on performance
-                                    perks and
-                                    latency loops.</p>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-shield-halved"></i> Extended Security</h3>
-                                <p>With the robust AWS security mechanisms you can now freely integrate plethora of
-                                    features and
-                                    no longer face security tampering and data leak issues</p>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-laptop"></i> Device Diversity</h3>
-                                <p>You can invite PCs, Smartphones and even Tablets users. As our Fantasy Sports App
-                                    Development
-                                    Platform is compatible with multi-platform services.</p>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-credit-card"></i> Multiple Payment Gateways</h3>
-                                <p>We as a dynamic Fantasy Sports App Development Company offer popular payment gateways
-                                    with
-                                    swift, secured, quicker payment process & checkouts on our platform.</p>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-futbol"></i> Multi-Sport Platform</h3>
-                                <p>With passion fueled sports like Football & Cricket to globally emerging ones like
-                                    Kabaddi,
-                                    Baseball, Basketball & Esports. Our Fantasy Sports App development is a one stop
-                                    spot.</p>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-card">
-                                <h3><i class="fa-solid fa-rocket"></i> Ready to Reach Platform</h3>
-                                <p>Wait no longer! Our Application is packed with latest technologies and is ready for
-                                    you to
-                                    captivate audiences. Pitch your app now.</p>
-                            </div>
-                        </div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-chart-line"></i></div><h3>Seamless Scalability</h3><p>Catapult and amass a large set of crowd without taking a backseat on performance perks and latency loops.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-shield-halved"></i></div><h3>Extended Security</h3><p>With the robust AWS security mechanisms you can now freely integrate plethora of features and no longer face security tampering and data leak issues</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-laptop"></i></div><h3>Device Diversity</h3><p>You can invite PCs, Smartphones and even Tablets users. As our Fantasy Sports App Development Platform is compatible with multi-platform services.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-credit-card"></i></div><h3>Multiple Payment Gateways</h3><p>We as a dynamic Fantasy Sports App Development Company offer popular payment gateways with swift, secured, quicker payment process & checkouts on our platform.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-futbol"></i></div><h3>Multi-Sport Platform</h3><p>With passion fueled sports like Football & Cricket to globally emerging ones like Kabaddi, Baseball, Basketball & Esports. Our Fantasy Sports App development is a one stop spot.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-rocket"></i></div><h3>Ready to Reach Platform</h3><p>Wait no longer! Our Application is packed with latest technologies and is ready for you to captivate audiences. Pitch your app now.</p></div></div>
                     </div>
                     <div class="swiper-pagination"></div>
                 </div>
             </div>
             <div class="d-none d-md-block">
-                <div class="row g-3 g-md-4 mt-3 mt-md-5">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-chart-line"></i> Seamless Scalability</h3>
-                            <p>Catapult and amass a large set of crowd without taking a backseat on performance perks
-                                and
-                                latency loops.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-shield-halved"></i> Extended Security</h3>
-                            <p>With the robust AWS security mechanisms you can now freely integrate plethora of features
-                                and
-                                no longer face security tampering and data leak issues</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-laptop"></i> Device Diversity</h3>
-                            <p>You can invite PCs, Smartphones and even Tablets users. As our Fantasy Sports App
-                                Development
-                                Platform is compatible with multi-platform services.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-credit-card"></i> Multiple Payment Gateways</h3>
-                            <p>We as a dynamic Fantasy Sports App Development Company offer popular payment gateways
-                                with
-                                swift, secured, quicker payment process & checkouts on our platform.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-futbol"></i> Multi-Sport Platform</h3>
-                            <p>With passion fueled sports like Football & Cricket to globally emerging ones like
-                                Kabaddi,
-                                Baseball, Basketball & Esports. Our Fantasy Sports App development is a one stop spot.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card">
-                            <h3><i class="fa-solid fa-rocket"></i> Ready to Reach Platform</h3>
-                            <p>Wait no longer! Our Application is packed with latest technologies and is ready for you
-                                to
-                                captivate audiences. Pitch your app now.</p>
-                        </div>
-                    </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-chart-line"></i></div><h3>Seamless Scalability</h3><p>Catapult and amass a large set of crowd without taking a backseat on performance perks and latency loops.</p></div></div>
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-shield-halved"></i></div><h3>Extended Security</h3><p>With the robust AWS security mechanisms you can now freely integrate plethora of features and no longer face security tampering and data leak issues</p></div></div>
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-laptop"></i></div><h3>Device Diversity</h3><p>You can invite PCs, Smartphones and even Tablets users. As our Fantasy Sports App Development Platform is compatible with multi-platform services.</p></div></div>
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-credit-card"></i></div><h3>Multiple Payment Gateways</h3><p>We as a dynamic Fantasy Sports App Development Company offer popular payment gateways with swift, secured, quicker payment process & checkouts on our platform.</p></div></div>
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-futbol"></i></div><h3>Multi-Sport Platform</h3><p>With passion fueled sports like Football & Cricket to globally emerging ones like Kabaddi, Baseball, Basketball & Esports. Our Fantasy Sports App development is a one stop spot.</p></div></div>
+                    <div class="col-md-6 col-lg-4 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-rocket"></i></div><h3>Ready to Reach Platform</h3><p>Wait no longer! Our Application is packed with latest technologies and is ready for you to captivate audiences. Pitch your app now.</p></div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- platform feature end -->
-
-    <!-- feature start -->
-    <section class="features-section" id="features">
+    <!-- FEATURES -->
+    <section class="sec-d11" id="features" style="background: linear-gradient(180deg, transparent, rgba(255,255,255,.02), transparent);">
         <div class="container">
-            <div class="text-center">
-                <h3 class="common_title">Features</h3>
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">Capabilities</span>
+                <h3 class="title-d11">Features</h3>
             </div>
-            <!-- Swiper -->
-            <div class="d-md-none mt-3">
+            <div class="d-md-none">
                 <div class="swiper featureslider">
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-signal"></i></span>
-                                <div class="content">
-                                    <h4>Real-Time Data Feeds & Live Match Updates</h4>
-                                    <p>Keep users engaged with instant match updates, live scoring, team statistics, and
-                                        expert-backed insights for a competitive fantasy gaming experience.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-gamepad"></i></span>
-                                <div class="content">
-                                    <h4>Multi-Sport & Esports Integration</h4>
-                                    <p>Expand audience reach by offering fantasy leagues for cricket, football,
-                                        basketball,
-                                        kabaddi, baseball, hockey, and esports, catering to a global fan base.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-credit-card"></i></span>
-                                <div class="content">
-                                    <h4>Crypto Payments</h4>
-                                    <p>To augment secured & seamless transactions we provide a Crypto Payment feature on
-                                        our Fantasy Sports Platform. It accelerates global participation ease & Payment
-                                        Transparency. And facilitates cross-boundary transactions on app.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-cloud"></i></span>
-                                <div class="content">
-                                    <h4>Scalable & Secure Cloud Infrastructure</h4>
-                                    <p>Ensure seamless performance during peak traffic with cloud-based scalability,
-                                        backed by enterprise-grade security and regulatory compliance.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-chart-line"></i></span>
-                                <div class="content">
-                                    <h4>AI-Powered Player Insights & Predictions</h4>
-                                    <p>Enhance user engagement with real-time AI-driven player performance analysis,
-                                        helping users make informed fantasy team selections.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="feature-box">
-                                <span class="icon"><i class="fa-solid fa-coins"></i></span>
-                                <div class="content">
-                                    <h4>Dual Economy Model: Coins & Real Money Gaming (RMG)</h4>
-                                    <p>Offer users the flexibility to play with virtual coins for fun or real money for
-                                        high-stakes competition, maximizing engagement and revenue potential while
-                                        catering to diverse audience preferences.</p>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-signal"></i></div><h4>Real-Time Data Feeds & Live Match Updates</h4><p>Keep users engaged with instant match updates, live scoring, team statistics, and expert-backed insights for a competitive fantasy gaming experience.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-gamepad"></i></div><h4>Multi-Sport & Esports Integration</h4><p>Expand audience reach by offering fantasy leagues for cricket, football, basketball, kabaddi, baseball, hockey, and esports, catering to a global fan base.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-credit-card"></i></div><h4>Crypto Payments</h4><p>To augment secured & seamless transactions we provide a Crypto Payment feature on our Fantasy Sports Platform. It accelerates global participation ease & Payment Transparency. And facilitates cross-boundary transactions on app.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-cloud"></i></div><h4>Scalable & Secure Cloud Infrastructure</h4><p>Ensure seamless performance during peak traffic with cloud-based scalability, backed by enterprise-grade security and regulatory compliance.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-chart-line"></i></div><h4>AI-Powered Player Insights & Predictions</h4><p>Enhance user engagement with real-time AI-driven player performance analysis, helping users make informed fantasy team selections.</p></div></div>
+                        <div class="swiper-slide"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-coins"></i></div><h4>Dual Economy Model: Coins & Real Money Gaming (RMG)</h4><p>Offer users the flexibility to play with virtual coins for fun or real money for high-stakes competition, maximizing engagement and revenue potential while catering to diverse audience preferences.</p></div></div>
                     </div>
                     <div class="swiper-pagination"></div>
                 </div>
             </div>
             <div class="d-none d-md-block">
-                <div class="row mt-3 mt-md-5">
-                    <div class="col-md-6 mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-signal"></i></span>
-                            <div class="content">
-                                <h4>Real-Time Data Feeds & Live Match Updates</h4>
-                                <p>Keep users engaged with instant match updates, live scoring, team statistics, and
-                                    expert-backed insights for a competitive fantasy gaming experience.</p>
-                            </div>
+                <div class="row g-4">
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-signal"></i></div><h4>Real-Time Data Feeds & Live Match Updates</h4><p>Keep users engaged with instant match updates, live scoring, team statistics, and expert-backed insights for a competitive fantasy gaming experience.</p></div></div>
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-gamepad"></i></div><h4>Multi-Sport & Esports Integration</h4><p>Expand audience reach by offering fantasy leagues for cricket, football, basketball, kabaddi, baseball, hockey, and esports, catering to a global fan base.</p></div></div>
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-credit-card"></i></div><h4>Crypto Payments</h4><p>To augment secured & seamless transactions we provide a Crypto Payment feature on our Fantasy Sports Platform. It accelerates global participation ease & Payment Transparency. And facilitates cross-boundary transactions on app.</p></div></div>
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-cloud"></i></div><h4>Scalable & Secure Cloud Infrastructure</h4><p>Ensure seamless performance during peak traffic with cloud-based scalability, backed by enterprise-grade security and regulatory compliance.</p></div></div>
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-chart-line"></i></div><h4>AI-Powered Player Insights & Predictions</h4><p>Enhance user engagement with real-time AI-driven player performance analysis, helping users make informed fantasy team selections.</p></div></div>
+                    <div class="col-md-6 reveal"><div class="feat-d11"><div class="ico-d11"><i class="fa-solid fa-coins"></i></div><h4>Dual Economy Model: Coins & Real Money Gaming (RMG)</h4><p>Offer users the flexibility to play with virtual coins for fun or real money for high-stakes competition, maximizing engagement and revenue potential while catering to diverse audience preferences.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="sec-d11">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">Built On</span>
+                <h3 class="title-d11">Fantasy Sports App Development Tech Stack</h3>
+            </div>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 text-center reveal">
+                    <img src="./images/Mobile development-cuate.svg" alt="" class="img-fluid">
+                </div>
+                <div class="col-lg-7 reveal">
+                    <div class="offer-d11" style="border-radius:22px;">
+                        <h2 class="tech-cat-d11">Frontend Technologies</h2>
+                        <div class="mb-4">
+                            <span class="tech-chip-d11"><img src="./images/html5-frontend.svg" alt="HTML">HTML5</span>
+                            <span class="tech-chip-d11"><img src="./images/css-frontend.svg" alt="CSS">CSS3</span>
+                            <span class="tech-chip-d11"><img src="./images/ios.svg" alt="iOS">iOS Development</span>
+                            <span class="tech-chip-d11"><img src="./images/and.svg" alt="Android">Android Development</span>
+                            <span class="tech-chip-d11"><img src="./images/Flutter.svg" alt="Flutter">Flutter</span>
                         </div>
-                    </div>
-                    <div class="col-md-6  mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-gamepad"></i></span>
-                            <div class="content">
-                                <h4>Multi-Sport & Esports Integration</h4>
-                                <p>Expand audience reach by offering fantasy leagues for cricket, football, basketball,
-                                    kabaddi, baseball, hockey, and esports, catering to a global fan base.</p>
-                            </div>
+                        <h2 class="tech-cat-d11">Backend Technologies</h2>
+                        <div class="mb-4">
+                            <span class="tech-chip-d11"><img src="./images/expression.svg" alt="Express.js">Express.js</span>
+                            <span class="tech-chip-d11"><img src="./images/mongoDB.svg" alt="MongoDB">MongoDB</span>
+                            <span class="tech-chip-d11"><img src="./images/mysql.svg" alt="MySQL">MySQL</span>
+                            <span class="tech-chip-d11"><img src="./images/js.svg" alt="JavaScript">JavaScript</span>
+                            <span class="tech-chip-d11"><img src="./images/github.svg" alt="GitHub">GitHub</span>
                         </div>
-                    </div>
-                    <div class="col-md-6  mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-credit-card"></i></span>
-                            <div class="content">
-                                <h4>Crypto Payments</h4>
-                                <p>To augment secured & seamless transactions we provide a Crypto Payment feature on our
-                                    Fantasy Sports Platform. It accelerates global participation ease & Payment
-                                    Transparency. And facilitates cross-boundary transactions on app.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6  mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-cloud"></i></span>
-                            <div class="content">
-                                <h4>Scalable & Secure Cloud Infrastructure</h4>
-                                <p>Ensure seamless performance during peak traffic with cloud-based scalability, backed
-                                    by enterprise-grade security and regulatory compliance.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6  mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-chart-line"></i></span>
-                            <div class="content">
-                                <h4>AI-Powered Player Insights & Predictions</h4>
-                                <p>Enhance user engagement with real-time AI-driven player performance analysis, helping
-                                    users make informed fantasy team selections.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6  mb-4">
-                        <div class="feature-box">
-                            <span class="icon"><i class="fa-solid fa-coins"></i> </span>
-                            <div class="content">
-                                <h4>Dual Economy Model: Coins & Real Money Gaming (RMG)</h4>
-                                <p>Offer users the flexibility to play with virtual coins for fun or real money for
-                                    high-stakes competition, maximizing engagement and revenue potential while catering
-                                    to diverse audience preferences.</p>
-                            </div>
-                        </div>
+                        <p style="color:var(--muted);" class="mb-0">A global payment gateway that supports over 20+
+                            different providers across multiple countries.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- feature end -->
 
-    <section class="tech-stack-section">
+    <!-- FAQS -->
+    <section class="sec-d11 faqs">
         <div class="container">
-            <div class="mainsec">
-                <div class="text-center mb-3 mb-md-5">
-                    <h3 class="common_title">Fantasy Sports App Development Tech Stack</h3>
-                </div>
-
-                <div class="row justify-content-between align-items-center">
-                    <div class="col-md-7 col-lg-5 mb-3 mb-md-0">
-                        <img src="./images/Mobile development-cuate.svg" alt="" class="sidetechimg">
-                    </div>
-                    <div class="col-md-5 col-lg-6">
-                        <div>
-                            <!-- Frontend Technologies -->
-                            <div class="tech-category">
-                                <h2 class="category-title">Frontend Technologies</h2>
-                                <div class="tech-grid">
-                                    <div class="tech-item">
-                                        <img src="./images/html5-frontend.svg" alt="HTML">
-                                        <span class="tooltip">HTML5</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/css-frontend.svg" alt="CSS">
-                                        <span class="tooltip">CSS3</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/ios.svg" alt="iOS">
-                                        <span class="tooltip">iOS Development</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/and.svg" alt="Android">
-                                        <span class="tooltip">Android Development</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/Flutter.svg" alt="Flutter">
-                                        <span class="tooltip">Flutter</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Backend Technologies -->
-                            <div class="tech-category mt-4 mt-md-5">
-                                <h2 class="category-title">Backend Technologies</h2>
-                                <div class="tech-grid">
-                                    <div class="tech-item">
-                                        <img src="./images/expression.svg" alt="Express.js">
-                                        <span class="tooltip">Express.js</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/mongoDB.svg" alt="MongoDB">
-                                        <span class="tooltip">MongoDB</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/mysql.svg" alt="MySQL">
-                                        <span class="tooltip">MySQL</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/js.svg" alt="JavaScript">
-                                        <span class="tooltip">JavaScript</span>
-                                    </div>
-                                    <div class="tech-item">
-                                        <img src="./images/github.svg" alt="GitHub">
-                                        <span class="tooltip">GitHub</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-center mt-3 mt-md-5">
-                                <p>A global payment gateway that supports over 20+ different providers across multiple
-                                    countries.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow-d11">Got Questions?</span>
+                <h3 class="title-d11">FAQ's</h3>
             </div>
-        </div>
-    </section>
-
-
-
-    <!-- FAQS start -->
-    <section class="faqs">
-        <div class="container">
-            <div class="text-center">
-                <h3 class="common_title">FAQ's
-                </h3>
-            </div>
-            <div class="row justify-content-center mt-3 mt-md-5">
-                <div class="col-md-10">
-                    <div class="accordion custom-accordion" id="faqAccordion">
+            <div class="row justify-content-center reveal">
+                <div class="col-lg-9">
+                    <div class="accordion accordion-d11" id="faqAccordion">
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseOne" aria-expanded="false">
-                                    What types of fantasy sports can be integrated into this platform?
-
-                                </button>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">What types of fantasy sports can be integrated into this platform?</button>
                             </h2>
                             <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Our platform supports a diverse range of fantasy sports, including cricket,
-                                    football, basketball, kabaddi, baseball, hockey, and esports. This allows businesses
-                                    to cater to a global audience with varying sports preferences, enhancing user
-                                    engagement and monetization opportunities.
-                                </div>
+                                <div class="accordion-body">Our platform supports a diverse range of fantasy sports, including cricket, football, basketball, kabaddi, baseball, hockey, and esports. This allows businesses to cater to a global audience with varying sports preferences, enhancing user engagement and monetization opportunities.</div>
                             </div>
                         </div>
-
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseTwo">
-                                    Is the platform scalable and compatible across different devices?
-                                </button>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Is the platform scalable and compatible across different devices?</button>
                             </h2>
                             <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Yes, the platform is designed with scalability in mind, ensuring smooth performance
-                                    on desktops, smartphones, and tablets. This cross-device compatibility guarantees a
-                                    seamless user experience, helping businesses maximize audience reach and retention.
-                                </div>
+                                <div class="accordion-body">Yes, the platform is designed with scalability in mind, ensuring smooth performance on desktops, smartphones, and tablets. This cross-device compatibility guarantees a seamless user experience, helping businesses maximize audience reach and retention.</div>
                             </div>
                         </div>
-
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseThree">
-                                    What payment solutions are available for a seamless transaction experience?
-                                </button>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">What payment solutions are available for a seamless transaction experience?</button>
                             </h2>
                             <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    The platform integrates multiple trusted payment gateways, ensuring secure and
-                                    hassle-free transactions. With support for various regional and international
-                                    payment methods, businesses can effectively monetize their user base without
-                                    geographical limitations.
-                                </div>
+                                <div class="accordion-body">The platform integrates multiple trusted payment gateways, ensuring secure and hassle-free transactions. With support for various regional and international payment methods, businesses can effectively monetize their user base without geographical limitations.</div>
                             </div>
                         </div>
-
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseFour">
-                                    How does the platform ensure data security and regulatory compliance?
-                                </button>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">How does the platform ensure data security and regulatory compliance?</button>
                             </h2>
                             <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Security is a top priority, with AWS-backed data protection measures that safeguard
-                                    user information against breaches. Additionally, the platform is designed to comply
-                                    with industry regulations, helping businesses operate legally and maintain trust
-                                    among users.
-                                </div>
+                                <div class="accordion-body">Security is a top priority, with AWS-backed data protection measures that safeguard user information against breaches. Additionally, the platform is designed to comply with industry regulations, helping businesses operate legally and maintain trust among users.</div>
                             </div>
                         </div>
-
                         <div class="accordion-item">
                             <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseFive">
-                                    How can businesses maximize user engagement and retention on this platform?
-                                </button>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">How can businesses maximize user engagement and retention on this platform?</button>
                             </h2>
                             <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Our platform is designed to keep users engaged through gamification, loyalty
-                                    programs, and social interaction features. Businesses can leverage referral bonuses,
-                                    season-long contests, in-app communities, and AI-driven personalized recommendations
-                                    to enhance user retention. Additionally, push notifications and real-time updates
-                                    ensure users stay actively involved, leading to higher participation rates and
-                                    increased revenue potential.
-                                </div>
+                                <div class="accordion-body">Our platform is designed to keep users engaged through gamification, loyalty programs, and social interaction features. Businesses can leverage referral bonuses, season-long contests, in-app communities, and AI-driven personalized recommendations to enhance user retention. Additionally, push notifications and real-time updates ensure users stay actively involved, leading to higher participation rates and increased revenue potential.</div>
                             </div>
                         </div>
                     </div>
@@ -757,169 +654,161 @@
             </div>
         </div>
     </section>
-    <!-- FAQS end -->
 
-    <!-- Contact us start -->
-    <section class="contactform" id="contactus">
+    <!-- CONTACT -->
+    <section class="sec-d11 contactform" id="contactus">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-10 col-lg-8">
-                    <div>
-                        <div class="text-center">
-                            <h3 class="common_title mb-3 mb-md-5">Connect with Our Experts</h3>
+            <div class="row justify-content-center reveal">
+                <div class="col-lg-9">
+                    <div class="contact-d11">
+                        <div class="text-center mb-4">
+                            <span class="eyebrow-d11">Let's Talk</span>
+                            <h3 class="title-d11">Connect with Our Experts</h3>
                         </div>
                         <form class="inquiry-form">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">Full Name</label>
-                                    <input type="text" class="form-control fullname" name="fullname"
-                                        placeholder="Enter Full Name">
+                                    <input type="text" class="form-control fullname" name="fullname" placeholder="Enter Full Name">
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">E-Mail</label>
-                                    <input type="email" class="form-control email" name="email" required
-                                        placeholder="Enter E-Mail">
+                                    <input type="email" class="form-control email" name="email" required placeholder="Enter E-Mail">
                                 </div>
                                 <div class="col-md-12 mb-3">
                                     <label class="form-label">Mobile Number</label>
-                                    <input type="number" class="form-control mobile mobile_code"  oninput="this.value = this.value.slice(0, 15)" required name="mobile"
-                                        placeholder="Phone Number">
+                                    <input type="number" class="form-control mobile mobile_code" oninput="this.value = this.value.slice(0, 15)" required name="mobile" placeholder="Phone Number">
                                     <input type="hidden" name="full_mobile" class="full_mobile">
-
                                 </div>
                                 <div class="col-md-12 mb-3">
                                     <label class="form-label">Message</label>
-                                    <textarea class="form-control message" name="message" rows="3"
-                                        placeholder="Share your app vision..."></textarea>
+                                    <textarea class="form-control message" name="message" rows="3" placeholder="Share your app vision..."></textarea>
                                 </div>
                             </div>
-
-                            <div class="text-center">
-                                <button type="submit" class="common_btn_line">Submit
-                                    <div class="main_loader_new" style="display:none">
-                                        <div class="main_loader"><span class="loader"></span></div>
-                                    </div>
+                            <div class="text-center mt-2">
+                                <button type="submit" class="btn-d11">Submit
+                                    <div class="main_loader_new d-inline-block" style="display:none"><span class="spinner-border spinner-border-sm"></span></div>
                                 </button>
                             </div>
                         </form>
-
                     </div>
-
-
-
-
-
-
                 </div>
             </div>
         </div>
-
     </section>
-    <!-- Contact us end -->
-    <!-- foote start -->
-    <footer class="footer">
+
+    <!-- FOOTER -->
+    <footer class="footer-d11">
         <div class="container">
-            <div class="row justify-content-between top-footer g-4">
-                <div class="col-md-4 col-lg-4">
+            <div class="row justify-content-between g-4">
+                <div class="col-md-4">
                     <img src="./images/logodark.png" alt="Fsports Games Logo" class="footer-logo">
-                    <p class="mt-3">
-                        Fsports Games is an interactive white-label fantasy sports app development company for sports
-                        enthusiasts.
-                    </p>
+                    <p class="mt-3" style="color:var(--muted);">Fsports Games is an interactive white-label fantasy sports app development company for sports enthusiasts.</p>
                 </div>
-
-                <div class="col-md-3 col-lg-3">
+                <div class="col-md-3">
                     <h5>Quick Links</h5>
-                    <ul class="list-unstyled d-flex flex-column">
+                    <ul class="list-unstyled d-flex flex-column gap-2">
                         <li><a href="#">Home</a></li>
-
                         <li><a href="#fantasysports">Fantasy Sports</a></li>
                         <li><a href="#features">Features</a></li>
                         <li><a href="#contactus">Contact</a></li>
                     </ul>
                 </div>
-
                 <div class="col-md-4 col-lg-3">
-                <h5>For quick inquiries</h5>
-                <ul class="list-unstyled d-flex flex-column mt-3">
-                        <li><a href="mailto:contact@svmobi.com" class="common_btn_line2 text-center d-block w-100">contact@svmobi.com</a></li>
-                    </ul>
-                    <div class="mt-2">
-                        <a href="#" class="common_btn_line d-block w-100 text-center mt-0" data-bs-toggle="modal" data-bs-target="#contactmodal">Quick
-                            Demo</a>
-                    </div>
+                    <h5>For Quick Inquiries</h5>
+                    <a href="mailto:contact@svmobi.com" class="btn-d11-outline d-block w-100 text-center mb-2">contact@svmobi.com</a>
+                    <a href="#" class="btn-d11 d-block w-100 text-center" data-bs-toggle="modal" data-bs-target="#contactmodal">Quick Demo</a>
                 </div>
             </div>
-
-            <hr class="my-4 border-secondary">
-
-            <div class="bottom-footer text-center">
-                <p class="mb-2 mb-lg-0">© 2025 Fsports Games</p>
-            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,.08);">
+            <div class="text-center" style="color:var(--muted);"><p class="mb-0">© <span id="currentYear"></span> Fsports Games</p></div>
         </div>
     </footer>
-    <!-- foote end -->
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
-        integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
-        crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput-jquery.min.js"></script>
 
-    <script src="./js/script.js"></script>
-
-
     <script>
+        $(".mobile_code").intlTelInput({ initialCountry: "us", separateDialCode: true });
+
+        var swiper2 = new Swiper(".fantasyfeatureslider", { pagination: { el: ".swiper-pagination" } });
+        var swiper3 = new Swiper(".featureslider", { pagination: { el: ".swiper-pagination" } });
 
         $(".inquiry-form").on("submit", function (e) {
-            e.preventDefault(); // Prevent default form submission first
-
+            e.preventDefault();
             $(".main_loader_new").show();
-
-            let form = $(this); // Get the current form instance
-            let country_code = form.find(".iti__selected-dial-code").html(); // Find inside the current form
-            let number = form.find(".mobile_code").val(); // Find inside the current form
-
-            if (country_code && number) {
-                form.find(".full_mobile").val(`${country_code} ${number}`); // Set full_mobile inside current form
-            }
-
+            let form = $(this);
+            let country_code = form.find(".iti__selected-dial-code").html();
+            let number = form.find(".mobile_code").val();
+            if (country_code && number) { form.find(".full_mobile").val(`${country_code} ${number}`); }
             $.ajax({
-                url: "inquiry.php",
-                type: "POST",
-                data: form.serialize(), // Serialize the current form
+                url: "inquiry.php", type: "POST", data: form.serialize(),
                 success: function (response) {
                     if (response === "success") {
-                        form[0].reset(); // Reset only the current form
+                        form[0].reset();
                         $(".main_loader_new").hide();
                         $(".contactmodal").modal('hide');
                         $(".main_livetoast").show();
-                        setTimeout(function () {
-                            $(".main_livetoast").fadeOut();
-                        }, 3000);
-                    } else if (response === "email_error") {
-                        alert("Email not sent");
-                    } else {
-                        alert("Something Went Wrong");
-                    }
+                        setTimeout(function () { $(".main_livetoast").fadeOut(); }, 3000);
+                    } else if (response === "email_error") { alert("Email not sent"); }
+                    else { alert("Something Went Wrong"); }
                 },
-                error: function () {
-                    alert("Server Error, Please Try Again");
-                }
+                error: function () { alert("Server Error, Please Try Again"); }
             });
         });
 
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+        // scroll-spy: highlight the nav link for the section in view
+        const navLinks = document.querySelectorAll('.nav-d11 a[href^="#"]');
+        const navSections = [
+            { href: "#", el: document.querySelector(".hero-d11") },
+            { href: "#fantasysports", el: document.getElementById("fantasysports") },
+            { href: "#features", el: document.getElementById("features") },
+            { href: "#contactus", el: document.getElementById("contactus") }
+        ].filter(s => s.el);
 
+        function setActiveNav() {
+            const scrollPos = window.scrollY + 130;
+            let current = navSections[0].href;
+            navSections.forEach(sec => {
+                if (sec.el.offsetTop <= scrollPos) current = sec.href;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === current);
+            });
+        }
 
+        window.addEventListener("scroll", setActiveNav);
+        setActiveNav();
 
+        const revealEls = document.querySelectorAll(".reveal");
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); } });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
 
+        const counters = document.querySelectorAll(".counter");
+        const counterIO = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    let cur = 0;
+                    const step = Math.max(1, Math.round(target / 40));
+                    const timer = setInterval(() => {
+                        cur += step;
+                        if (cur >= target) { cur = target; clearInterval(timer); }
+                        el.textContent = cur + (target === 100 ? "" : "+");
+                    }, 30);
+                    counterIO.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterIO.observe(c));
     </script>
-
 </body>
 
 </html>
